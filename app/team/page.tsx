@@ -1,27 +1,13 @@
-"use client";
+"use client"
 
-import { Header } from "@/components/header";
-import { Footer } from "@/components/footer";
-import { Card } from "@/components/ui/card";
-import { Linkedin, Mail, Github, Phone } from "lucide-react";
-import Link from "next/link";
-import Image from "next/image";
-import { ImageWatermark } from "@/components/image-watermark";
+import { Header } from "@/components/header"
+import { Footer } from "@/components/footer"
+import { Card } from "@/components/ui/card"
+import { Linkedin, Mail, Github, Phone } from "lucide-react"
+import Link from "next/link"
+import { ImageWatermark } from "@/components/image-watermark"
 
-interface TeamMember {
-  id: number;
-  name: string;
-  position: string;
-  bio: string;
-  image: string;
-  linkedin: string;
-  email: string;
-  github: string;
-  expertise: string[];
-  phone?: string;
-}
-
-const teamMembers: TeamMember[] = [
+const teamMembers = [
   {
     id: 1,
     name: "Joshua Charley",
@@ -31,11 +17,7 @@ const teamMembers: TeamMember[] = [
     linkedin: "https://www.linkedin.com/in/joshua-charley-63b8a0145/",
     email: "info.opentech0@gmail.com",
     github: "https://github.com/joshuacharley/",
-    expertise: [
-      "Leadership",
-      "Full-Stack Development",
-      "Software Architecture",
-    ],
+    expertise: ["Leadership", "Full-Stack Development", "Software Architecture"],
   },
 
   {
@@ -93,7 +75,7 @@ const teamMembers: TeamMember[] = [
     github: "#",
     expertise: ["React Native", "Flutter", "Mobile UX"],
   },
-];
+]
 
 export default function TeamPage() {
   return (
@@ -107,8 +89,7 @@ export default function TeamPage() {
               Meet Our <span className="text-primary">Team</span>
             </h1>
             <p className="text-lg text-muted-foreground max-w-2xl mx-auto text-pretty">
-              A diverse group of passionate technologists dedicated to
-              transforming your ideas into reality.
+              A diverse group of passionate technologists dedicated to transforming your ideas into reality.
             </p>
           </div>
 
@@ -121,30 +102,17 @@ export default function TeamPage() {
                 style={{ animationDelay: `${index * 100}ms` }}
               >
                 <div className="relative h-80 overflow-hidden">
-                  <ImageWatermark position="bottom-right" size="sm" />
-                  <Image
-                    src={member.image || "/placeholder.svg"}
-                    alt={member.name}
-                    fill
-                    className="object-cover"
-                  />
+                  <ImageWatermark src={member.image || "/placeholder.svg"} alt={member.name} />
                 </div>
                 <div className="p-6">
                   <h3 className="text-xl font-bold mb-1">{member.name}</h3>
-                  <p className="text-sm text-primary font-semibold mb-3">
-                    {member.position}
-                  </p>
-                  <p className="text-sm text-muted-foreground mb-4 leading-relaxed text-pretty">
-                    {member.bio}
-                  </p>
+                  <p className="text-sm text-primary font-semibold mb-3">{member.position}</p>
+                  <p className="text-sm text-muted-foreground mb-4 leading-relaxed text-pretty">{member.bio}</p>
 
                   {/* Expertise Tags */}
                   <div className="flex flex-wrap gap-2 mb-4">
                     {member.expertise.map((skill) => (
-                      <span
-                        key={skill}
-                        className="text-xs px-2 py-1 bg-primary/10 text-primary rounded-full"
-                      >
+                      <span key={skill} className="text-xs px-2 py-1 bg-primary/10 text-primary rounded-full">
                         {skill}
                       </span>
                     ))}
@@ -196,8 +164,7 @@ export default function TeamPage() {
           <Card className="p-12 text-center bg-gradient-to-br from-primary/5 to-accent/5">
             <h2 className="text-3xl font-bold mb-4">Want to Join Our Team?</h2>
             <p className="text-muted-foreground mb-6 max-w-2xl mx-auto text-pretty">
-              We're always looking for talented individuals who are passionate
-              about technology and innovation.
+              We're always looking for talented individuals who are passionate about technology and innovation.
             </p>
             <Link href="/careers">
               <button className="px-8 py-3 bg-primary text-primary-foreground rounded-lg hover:bg-primary/90 transition-colors">
@@ -210,5 +177,5 @@ export default function TeamPage() {
 
       <Footer />
     </main>
-  );
+  )
 }
